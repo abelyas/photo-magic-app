@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fafaf8">
+  <meta name="description" content="Repère les doublons, choisit les meilleures prises et propose des albums photo à imprimer, sans envoyer vos photos.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Photo Magic">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <title>Photo Magic – Livres de souvenirs</title>
+  <script type="module" crossorigin src="./assets/index-DdF44Wzu.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cki0rlqJ.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h11"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+  </svg>
+  <header class="top">
+    <a class="brand" href="./"><span class="logo" aria-hidden="true"><svg><use href="#i-sparkles"/></svg></span>Photo Magic</a>
+    <span class="privacy"><svg aria-hidden="true"><use href="#i-lock"/></svg>Reste sur cet appareil</span>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="pill"><svg aria-hidden="true"><use href="#i-sparkles"/></svg>Tri intelligent · Albums prêts à imprimer</p>
+        <h1>Vos plus belles photos.<br><span class="accent">Sans le tri.</span></h1>
+        <p class="lede">Photo Magic repère les doublons, garde la meilleure prise de chaque série et compose des albums que vous n'avez plus qu'à envoyer à l'impression.</p>
+        <div class="actions">
+          <button id="resume" class="button primary" type="button" hidden></button>
+          <button id="connect" class="button primary" type="button" hidden>Connecter mon dossier photos</button>
+          <label class="button secondary"><svg aria-hidden="true"><use href="#i-plus"/></svg>Ajouter des photos
+            <input id="photos" type="file" accept="image/*,image/heic,image/heif" multiple>
+          </label>
+          <button id="demo" class="button ghost" type="button">Voir un exemple</button>
+        </div>
+        <p id="device-hint" class="small"></p>
+        <label class="switch"><input id="portraits" type="checkbox" role="switch" checked><span class="track" aria-hidden="true"></span><span>Repérer les yeux fermés <small>· le modèle est téléchargé, jamais vos photos</small></span></label>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="phone">
+          <div class="phone-grid">
+            <i class="t1"></i><i class="t2"></i><i class="t3 best"></i><i class="t4"></i><i class="t5"></i><i class="t6"></i>
+          </div>
+          <div class="phone-album"><i class="t3"></i><b>Été à Annecy</b><small>64 photos · prêt</small></div>
+        </div>
+        <span class="float f1"><svg><use href="#i-check"/></svg>Meilleure prise · 92</span>
+        <span class="float f2"><svg><use href="#i-copy"/></svg>3 doublons repérés</span>
+      </div>
+    </section>
+    <section id="summary" class="summary" hidden aria-label="Résumé">
+      <div class="stat"><strong id="stat-photos">0</strong><span>photos analysées</span></div>
+      <div class="stat warm"><strong id="stat-series">0</strong><span>séries à vérifier</span></div>
+      <div class="stat accent"><strong id="stat-albums">0</strong><span>albums prêts</span></div>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <details id="issues" hidden><summary>Fichiers non analysés ou métadonnées indisponibles</summary><ul id="errors"></ul></details>
+    <div id="results" hidden>
+      <nav class="tabs" aria-label="Résultats">
+        <button id="show-albums" type="button" aria-pressed="true" aria-controls="albums-section"><svg aria-hidden="true"><use href="#i-book"/></svg>Albums</button>
+        <button id="show-review" type="button" aria-pressed="false" aria-controls="review-section"><svg aria-hidden="true"><use href="#i-copy"/></svg>Doublons</button>
+        <button id="show-library" type="button" aria-pressed="false" aria-controls="library-section"><svg aria-hidden="true"><use href="#i-image"/></svg>Photos</button>
+      </nav>
+      <section id="albums-section">
+        <div class="section-head">
+          <h2>Vos albums</h2>
+          <p>De 40 à 100 photos par album. Les photos qui se ressemblent, prises à quelques minutes d'intervalle, n'y figurent qu'une fois, avec la meilleure prise. Touchez un album pour choisir les photos à envoyer.</p>
+        </div>
+        <div class="grid albums" id="albums"></div>
+      </section>
+      <section id="review-section" hidden>
+        <div class="section-head">
+          <h2>Quelle prise garder ?</h2>
+          <p>La meilleure est déjà choisie. Comparez avant de supprimer quoi que ce soit dans votre photothèque : vos originaux ne sont jamais modifiés ici.</p>
+        </div>
+        <div id="review"></div>
+      </section>
+      <section id="library-section" hidden>
+        <div class="section-head">
+          <h2>Vos photos</h2>
+          <p>Ajoutez des étiquettes comme « Léa — CE1 » ou « Anniversaire de mamie ». Les étiquettes communes deviennent des albums.</p>
+        </div>
+        <div class="grid photos" id="library"></div>
+      </section>
+      <div id="library-tools" class="library-tools" hidden>
+        <button id="rescan" class="button ghost" type="button" hidden><svg aria-hidden="true"><use href="#i-refresh"/></svg>Analyser à nouveau le dossier</button>
+        <button id="forget" class="button ghost danger" type="button">Oublier cette photothèque</button>
+      </div>
+    </div>
+  </main>
+  <dialog id="book" aria-labelledby="book-title">
+    <div class="book-tools">
+      <button id="close-book" class="icon-button" type="button" aria-label="Fermer"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      <h2 id="book-title"></h2>
+    </div>
+    <div class="book-content">
+      <p class="book-hint">Touchez une photo pour la retirer. Les originaux partent en pleine résolution, dans l'ordre chronologique, vers votre application d'impression (Cheerz, Photobox, FreePrints…) ou dans un dossier à téléverser.</p>
+      <div id="book-photos"></div>
+    </div>
+    <div class="book-bar">
+      <div><strong id="book-count"></strong><p id="print-status" role="status"></p></div>
+      <button id="print" class="button primary" type="button"><svg aria-hidden="true"><use href="#i-send"/></svg>Envoyer pour impression</button>
+    </div>
+  </dialog>
+  <footer><span>Photo Magic</span><span>Vos souvenirs vous appartiennent. Lieux : <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0).</span></footer>
+</body>
+</html>
